@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Semua orang boleh melihat data distrik, hanya admin yang boleh mengubah.
+    match /distrik/{fid} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.uid in ['GANTI_DENGAN_UID_ADMIN'];
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
